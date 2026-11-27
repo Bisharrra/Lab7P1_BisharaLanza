@@ -25,7 +25,7 @@ static Scanner leer = new Scanner(System.in);
                      ejercicio2();
                 break;
             case 3:
-                
+                ejercicio3();
                 break;
             default:
                 System.out.println("opcion no valida");
@@ -157,14 +157,61 @@ System.out.println("ingrese el tamaño de la matriz");
 System.out.println();
           
    }
-  public static void ejercicio3 (int tam, int min, int max){
-       int tam3, min3, max3;                 
-           System.out.print("Ingrese el tamaño de la matriz (4-9): ");
+  public static void ejercicio3 (){
+       int tam3;
+       int min3;
+       int max3;                 
+           System.out.print("Ingrese el tamaño de la matriz (4 al 9): ");
               tam3 = leer.nextInt();
-           
+         while (tam3 < 4 || tam3 > 9);
+          System.out.print("Ingrese el valor minimo mayor o igual a 1: ");
+                min3 = leer.nextInt();
+          while (min3 < 1);
+             System.out.print("Ingrese el valor maximo: ");
+               max3 = leer.nextInt();
+       while (max3 <= min3);
+        int[][] matrix = genMatriz(min3, max3, tam3);
+        System.out.println("matriz generada: ");
+        PrintMatriz(matrix);
+        int cantidad= contarPares(matrix);
+        if (cantidad==0){
+            System.out.println("la matriz no tiene numeros pares");
             
-    
+        } else{
+            int [] pares= extraerPares(matrix);
+        
+        System.out.println("numeros pares encontrados:");
+        PrintArray(pares);
+        }
+          
+        
 }
-         
+  public static int contarPares (int [][] matrix){
+      int contador=0;
+      for (int i=0; i<matrix.length; i++){
+           for (int j = 0; j < matrix[i].length; j++) {
+         if (matrix[i][j] % 2 == 0) {
+         contador++;
+         }
+      }
+      }
+      return contador;
+  }
+  public static int[] extraerPares(int [][] matrix){
+      int cantidad= contarPares(matrix);
+      int [] arreglo= new int [cantidad];
+      int k=0;
+      for (int i=0; i<matrix.length; i++){
+          for (int j=0; j<matrix.length; j++){
+              if (matrix[i][j]%2==0){
+              arreglo[k]=matrix[i][j];
+              k++;
+              }
+          }
+      }
+      return arreglo;
+  }
+}
      
-}
+  
+  
