@@ -18,24 +18,14 @@ static Scanner leer = new Scanner(System.in);
              while (opcion!=4) {
         switch (opcion) {
             case 1:
-                System.out.println("ingrese el tamaño de la matriz");
-               int tam=leer.nextInt();
-               while (tam<4 || tam>9);
-                    System.out.println("ingrese valor minimo");
-                    int min=leer.nextInt();
-                    while (min<=0);
-                        System.out.println("ingrese el valor maximo");
-                        int max=leer.nextInt();
-                        while (max<=min);
-                            ejercicio1(min, max, tam);
-                        
-                    
-               
-                
+                   ejercicio1(); 
                 break;
             case 2: 
+                
+                     ejercicio2();
                 break;
             case 3:
+                
                 break;
             default:
                 System.out.println("opcion no valida");
@@ -51,8 +41,19 @@ static Scanner leer = new Scanner(System.in);
     int op=leer.nextInt();
     return op;
     }
-    public static void ejercicio1 (int min, int max, int tam) {
-
+    public static void ejercicio1 () {
+        int min;
+        int tam;
+        int max;
+System.out.println("ingrese el tamaño de la matriz");
+                tam=leer.nextInt();
+               while (tam<4 || tam>9);
+                    System.out.println("ingrese valor minimo");
+                     min=leer.nextInt();
+                    while (min<=0);
+                        System.out.println("ingrese el valor maximo");
+                        max=leer.nextInt();
+                        while (max<=min);
         int[][] matriz = genMatriz(min, max, tam);
 
         System.out.println("Matriz generada:");
@@ -109,8 +110,61 @@ static Scanner leer = new Scanner(System.in);
     for (int i = 0; i < matrix.length; i++) {
             for (int j = 0; j < matrix[i].length; j++) {
                 System.out.print("[" + matrix[i][j] + "]");
-            }
-            System.out.println();
-        }
+             }
+        System.out.println();
+         }
 }
+     public static void ejercicio2() {
+         System.out.print("Ingrese el tamaño de la matriz (5 a 11): ");
+                  int tam2= leer.nextInt();
+                  while (tam2 < 5 || tam2 > 11);
+                  System.out.print("Ingrese el numero buscado: ");
+              int    numero = leer.nextInt();
+                  while (tam2 < 5 || tam2 > 11);
+                     System.out.print("Ingrese el numero buscado: ");
+                    numero = leer.nextInt();
+                    
+          int[][] matriz = genMatriz(1, 9, tam2);
+        System.out.println("Matriz contruida:");
+        PrintMatriz(matriz);
+        int[] frecfilas = CalcFrecuencias(matriz, tam2, numero, true);
+         int[] freccolumnas = CalcFrecuencias(matriz, tam2, numero, false);
+         System.out.println("las frecuencias por fila son:");
+        PrintArray(frecfilas);
+       System.out.println("las frecuencias por columna  son:");
+        PrintArray(freccolumnas);
+     }
+      public static int[] CalcFrecuencias(int[][] matrix, int tam, int numero, boolean porFila) {
+          
+          int [] frec= new int [tam];
+          for (int i = 0; i < tam; i++) {
+            for (int j = 0; j < tam; j++) {
+                if (matrix[i][j] == numero) {
+                    if (porFila) {
+                        frec[i]++;
+                }else{
+                        frec[j]++;
+                    }
+             }
+                }
+       }
+        return frec;
+      }
+      public static void PrintArray (int []arr){
+          for (int i = 0; i < arr.length; i++) {
+            System.out.print("[" + arr[i] + "]");
+         }
+System.out.println();
+          
+   }
+  public static void ejercicio3 (int tam, int min, int max){
+       int tam3, min3, max3;                 
+           System.out.print("Ingrese el tamaño de la matriz (4-9): ");
+              tam3 = leer.nextInt();
+           
+            
+    
+}
+         
+     
 }
